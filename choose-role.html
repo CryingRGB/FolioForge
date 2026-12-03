@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Role - FolioForge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>FolioForge</h1>
+    <nav aria-label="Flow preview navigation">
+      <ul>
+        <li><a href="index.html">1. Login</a></li>
+        <li><a href="choose-role.html" class="active">2. Choose Role</a></li>
+        <li><a href="onboarding-student.html">3. Student Setup</a></li>
+        <li><a href="onboarding-faculty.html">4. Faculty Setup</a></li>
+        <li><a href="onboarding-recruiter.html">5. Recruiter Setup</a></li>
+        <li><a href="profile.html">6. Profile Page</a></li>
+        <li><a href="discover.html">7. Discover People</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="choose-role">
+      <p><small>Step 2 of 4 — Account &gt; <strong>Role</strong> &gt; Details &gt; Profile</small></p>
+      <p><small>LET'S PERSONALISE FOLIOFORGE</small></p>
+      <h2>How will you use FolioForge?</h2>
+      <p>This shapes your profile fields, your feed and what others see.</p>
+
+      <form action="onboarding-student.html" method="get">
+        <fieldset>
+          <legend>Select your role</legend>
+
+          <article>
+            <input type="radio" id="role-student" name="role" value="student" checked>
+            <label for="role-student"><strong>I'm a Student</strong></label>
+            <p>Showcase your skills, college and live projects to recruiters and faculty.</p>
+            <ul>
+              <li>Add branch, college and year</li>
+              <li>Publish live project deployments</li>
+              <li>Request faculty endorsements</li>
+            </ul>
+            <span>[Student profile]</span>
+          </article>
+
+          <article>
+            <input type="radio" id="role-faculty" name="role" value="faculty">
+            <label for="role-faculty"><strong>I'm Faculty</strong></label>
+            <p>Guide students, review milestones and endorse verified work.</p>
+            <ul>
+              <li>Add department, designation</li>
+              <li>Track student project progress</li>
+              <li>Endorse skills with your name</li>
+            </ul>
+            <span>[★ Verified faculty]</span>
+          </article>
+
+          <article>
+            <input type="radio" id="role-recruiter" name="role" value="recruiter">
+            <label for="role-recruiter"><strong>I'm a Recruiter</strong></label>
+            <p>Discover and shortlist verified students by branch, college and skills.</p>
+            <ul>
+              <li>Register with company email</li>
+              <li>Filter by branch and tech stack</li>
+              <li>Shortlist and message students</li>
+            </ul>
+            <span>[Verified recruiter]</span>
+          </article>
+        </fieldset>
+
+        <br>
+        <a href="index.html">← Back</a>
+        <button type="submit">Continue as Student →</button>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>

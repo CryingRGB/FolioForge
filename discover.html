@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover People - FolioForge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>FolioForge</h1>
+    <nav aria-label="Flow preview navigation">
+      <ul>
+        <li><a href="index.html">1. Login</a></li>
+        <li><a href="choose-role.html">2. Choose Role</a></li>
+        <li><a href="onboarding-student.html">3. Student Setup</a></li>
+        <li><a href="onboarding-faculty.html">4. Faculty Setup</a></li>
+        <li><a href="onboarding-recruiter.html">5. Recruiter Setup</a></li>
+        <li><a href="profile.html">6. Profile Page</a></li>
+        <li><a href="discover.html" class="active">7. Discover People</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="discover">
+      <nav aria-label="Discover navigation">
+        <form action="discover.html" method="get">
+          <input type="search" value="React developers · CSE · IIIT Lucknow" aria-label="Discover search">
+          <button type="submit">Search</button>
+        </form>
+        <ul>
+          <li><a href="profile.html">Home</a></li>
+          <li><a href="discover.html">Network</a></li>
+          <li><a href="discover.html"><strong>Discover</strong></a></li>
+          <li><a href="profile.html#featured-projects">Projects</a></li>
+          <li><a href="#">Messages</a></li>
+        </ul>
+      </nav>
+
+      <aside>
+        <h3>Filters</h3>
+        <form action="discover.html" method="get">
+          <fieldset>
+            <legend>I AM LOOKING FOR</legend>
+            <input type="radio" id="filter-all" name="roleFilter" value="all" checked><label for="filter-all">All</label>
+            <input type="radio" id="filter-students" name="roleFilter" value="students"><label for="filter-students">Students</label>
+            <input type="radio" id="filter-faculty" name="roleFilter" value="faculty"><label for="filter-faculty">Faculty</label>
+          </fieldset>
+          <br>
+          <fieldset>
+            <legend>BRANCH</legend>
+            <div><input type="checkbox" id="br-cse" checked><label for="br-cse">CSE &amp; AI</label></div>
+            <div><input type="checkbox" id="br-it"><label for="br-it">Information Technology</label></div>
+            <div><input type="checkbox" id="br-ece"><label for="br-ece">Electronics</label></div>
+            <div><input type="checkbox" id="br-mech"><label for="br-mech">Mechanical</label></div>
+          </fieldset>
+          <br>
+          <div>
+            <label for="filter-college">COLLEGE</label><br>
+            <select id="filter-college" name="college">
+              <option value="IIIT Lucknow" selected>IIIT Lucknow Institute</option>
+              <option value="all">All Colleges</option>
+            </select>
+          </div>
+          <br>
+          <fieldset>
+            <legend>TECH STACK</legend>
+            <input type="checkbox" id="tech-react" checked><label for="tech-react">React</label>
+            <input type="checkbox" id="tech-java"><label for="tech-java">Java</label>
+            <input type="checkbox" id="tech-python"><label for="tech-python">Python</label>
+          </fieldset>
+        </form>
+      </aside>
+
+      <div>
+        <header>
+          <h2>128 results · React · CSE &amp; AI · IIIT Lucknow Institute</h2>
+          <label for="sort-results">Sort:</label>
+          <select id="sort-results" name="sort">
+            <option value="strength" selected>Profile strength</option>
+            <option value="recent">Recently active</option>
+          </select>
+        </header>
+
+        <div>
+          <article>
+            <h3><a href="profile.html">Chetan Sharma</a></h3>
+            <p>B.Tech CSE &amp; AI · 1st Year<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>Student</strong> | Skills: React, Java</p>
+          </article>
+
+          <article>
+            <h3><a href="profile.html">Dr. Meera Kulkarni</a></h3>
+            <p>Associate Professor · CSE<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>★ Verified</strong> | Skills: Web Dev, AI/ML</p>
+          </article>
+
+          <article>
+            <h3><a href="profile.html">Ananya Patta</a></h3>
+            <p>B.Tech CSE · 2nd Year<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>Student</strong> | Skills: React, UI/UX</p>
+          </article>
+
+          <article>
+            <h3><a href="profile.html">Arnav Singh</a></h3>
+            <p>B.Tech CSE &amp; AI · 1st Year<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>Student</strong> | Skills: Java, MySQL</p>
+          </article>
+
+          <article>
+            <h3><a href="profile.html">Prof. R. Sharma</a></h3>
+            <p>Professor · Information Tech.<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>★ Verified</strong> | Skills: DBMS, Python</p>
+          </article>
+
+          <article>
+            <h3><a href="profile.html">Vidhi Jain</a></h3>
+            <p>B.Tech CSE · 3rd Year<br>IIIT Lucknow Institute</p>
+            <p>Badge: <strong>Student</strong> | Skills: React, Node</p>
+          </article>
+        </div>
+
+        <footer>
+          <p>Showing 6 of 128 · <a href="#">Save this search to get alerts for new profiles</a></p>
+          <button type="button">Load more</button>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

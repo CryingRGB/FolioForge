@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Setup - FolioForge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>FolioForge</h1>
+    <nav aria-label="Flow preview navigation">
+      <ul>
+        <li><a href="index.html">1. Login</a></li>
+        <li><a href="choose-role.html">2. Choose Role</a></li>
+        <li><a href="onboarding-student.html">3. Student Setup</a></li>
+        <li><a href="onboarding-faculty.html" class="active">4. Faculty Setup</a></li>
+        <li><a href="onboarding-recruiter.html">5. Recruiter Setup</a></li>
+        <li><a href="profile.html">6. Profile Page</a></li>
+        <li><a href="discover.html">7. Discover People</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="onboarding-faculty">
+      <p><small>Step 3 of 4 — Account &gt; Role &gt; <strong>Details</strong> &gt; Profile</small></p>
+      <h2>Tell us about your teaching</h2>
+
+      <form action="profile.html" method="get">
+        <div>
+          <label for="faculty-name">Full name</label><br>
+          <input type="text" id="faculty-name" name="fullName" value="Dr. Meera Kulkarni">
+        </div>
+        <br>
+        <div>
+          <label for="faculty-designation">Designation</label><br>
+          <select id="faculty-designation" name="designation">
+            <option value="assoc-prof" selected>Associate Professor</option>
+            <option value="prof">Professor</option>
+            <option value="asst-prof">Assistant Professor</option>
+          </select>
+        </div>
+        <br>
+        <div>
+          <label for="faculty-dept">Department</label><br>
+          <select id="faculty-dept" name="department">
+            <option value="cse" selected>Computer Science</option>
+            <option value="it">Information Technology</option>
+            <option value="ece">Electronics</option>
+          </select>
+        </div>
+        <br>
+        <div>
+          <label for="faculty-institution">Institution</label><br>
+          <input type="text" id="faculty-institution" name="institution" value="IIIT Lucnkow Institute of Technology">
+        </div>
+        <br>
+        <div>
+          <label for="faculty-exp">Years of experience</label><br>
+          <input type="number" id="faculty-exp" name="experience" value="14">
+        </div>
+        <br>
+        <div>
+          <label for="faculty-email">Institution email (verification)</label><br>
+          <input type="email" id="faculty-email" name="institutionEmail" value="meera@IIIT Lucnkow.edu">
+        </div>
+        <br>
+        <div>
+          <label for="faculty-expertise">Areas of expertise</label><br>
+          <span>Web Dev <button type="button">x</button></span>
+          <span>AI/ML <button type="button">x</button></span>
+          <span>DBMS <button type="button">x</button></span>
+          <input type="text" id="faculty-expertise" placeholder="Add...">
+        </div>
+        <br>
+        <fieldset>
+          <legend>On FolioForge I will</legend>
+          <input type="checkbox" id="fac-mentor" checked><label for="fac-mentor">Mentor students</label>
+          <input type="checkbox" id="fac-review" checked><label for="fac-review">Review projects</label>
+          <input type="checkbox" id="fac-post"><label for="fac-post">Post openings</label>
+        </fieldset>
+
+        <br>
+        <a href="choose-role.html">← Back</a>
+        <button type="submit">Continue →</button>
+      </form>
+
+      <aside>
+        <h4>LIVE PROFILE PREVIEW</h4>
+        <p><strong>Dr. Meera Kulkarni</strong> [★ Verified faculty]</p>
+        <p>Associate Professor · CSE</p>
+        <p>IIIT Lucnkow</p>
+        <p>Mentoring 12 student projects · 14 years of experience</p>
+        <p>Expertise: Web Dev, AI/ML, DBMS</p>
+        <p><small>★ Verified faculty badge: Confirm your institution email to show a gold badge on your profile and endorsements.</small></p>
+      </aside>
+    </section>
+  </main>
+
+</body>
+</html>

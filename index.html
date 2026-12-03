@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FolioForge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>FolioForge</h1>
+    <nav aria-label="Flow preview navigation">
+      <ul>
+        <li><a href="index.html" class="active">1. Login</a></li>
+        <li><a href="choose-role.html">2. Choose Role</a></li>
+        <li><a href="onboarding-student.html">3. Student Setup</a></li>
+        <li><a href="onboarding-faculty.html">4. Faculty Setup</a></li>
+        <li><a href="onboarding-recruiter.html">5. Recruiter Setup</a></li>
+        <li><a href="profile.html">6. Profile Page</a></li>
+        <li><a href="discover.html">7. Discover People</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="login">
+      <div>
+        <h2>Your campus. Your work. One professional profile.</h2>
+        <p>The portfolio network for students and faculty — verified skills, live projects, recruiter-ready.</p>
+        <ul>
+          <li>Students showcase live deployments</li>
+          <li>Faculty mentor, review and endorse</li>
+          <li>Recruiters filter by branch and stack</li>
+        </ul>
+        <p><small>Join students and faculty from your college</small></p>
+      </div>
+
+      <div>
+        <h3>Welcome back</h3>
+        <p>Sign in to continue to your profile.</p>
+
+        <div>
+          <button type="button">Continue with Google</button>
+          <button type="button">Continue with GitHub</button>
+        </div>
+
+        <p>— or use email —</p>
+
+        <form action="choose-role.html" method="get">
+          <div>
+            <label for="login-email">College or work email</label><br>
+            <input type="email" id="login-email" name="email" value="chetan@iiitl.ac.in" required>
+          </div>
+          <br>
+          <div>
+            <label for="login-password">Password</label><br>
+            <input type="password" id="login-password" name="password" value="password123" required>
+            <button type="button">Show</button>
+          </div>
+          <br>
+          <div>
+            <input type="checkbox" id="keep-signed-in" name="remember">
+            <label for="keep-signed-in">Keep me signed in</label>
+            &nbsp;|&nbsp;
+            <a href="#">Forgot password?</a>
+          </div>
+          <br>
+          <button type="submit">Sign in</button>
+        </form>
+
+        <p>New to FolioForge? <a href="choose-role.html">Join now</a></p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
