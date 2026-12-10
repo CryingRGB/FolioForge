@@ -11,10 +11,10 @@
 }
 
 .op-title-link:hover {
-  color: var(--blue);
+  color: #e07272;
 }
 
 .op-match {
-  color: var(--blue);
+  color: var(--sage);
   font-size: 18px;
 }

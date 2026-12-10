@@ -1,14 +1,16 @@
 .pc {
   background: var(--bg2);
+  border: 1px solid var(--line);
   border-radius: 26px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   min-height: 295px;
   cursor: pointer;
 }
 
 .pc:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+  border-color: rgba(200, 75, 75, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
 }
 
 .pc small,
@@ -17,7 +19,7 @@
 }
 
 .pc .match {
-  color: var(--blue);
+  color: var(--sage);
   font-size: 13px;
 }
 
@@ -27,6 +29,7 @@
 
 .empty-box {
   background: var(--bg2);
+  border: 1px solid var(--line);
   color: var(--mut);
   border-radius: 26px;
 }

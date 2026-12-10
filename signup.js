@@ -75,7 +75,7 @@ function drawForm() {
     <form class="signup-box p-4 p-md-5 mt-2" id="su">
       <div class="d-flex align-items-center justify-content-between mb-3">
         <h3 class="fs-3 mb-0">${esc(state.role)} setup</h3>
-        <span class="badge rounded-pill text-bg-primary">${isStudent ? 'Portfolio + PDF Resume' : 'Hiring & Discovery Hub'}</span>
+        <span class="badge rounded-pill badge-accent">${isStudent ? 'Portfolio + PDF Resume' : 'Hiring & Discovery Hub'}</span>
       </div>
       <div class="mb-3">
         <label class="form-label fw-medium">${cfg.nameLabel}</label>

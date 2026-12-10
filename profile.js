@@ -136,7 +136,7 @@ function renderNonStudentHub(person) {
               <div class="mono mono-lg">${esc(ini(person.name))}</div>
             </div>
             <div class="col">
-              <span class="badge rounded-pill text-bg-primary mb-2 px-3 py-2">${esc(role)} Workspace</span>
+              <span class="badge rounded-pill badge-accent mb-2 px-3 py-2">${esc(role)} Workspace</span>
               <h1>${esc(person.name)}</h1>
               <p class="fs-4 text-secondary mb-2">${esc(person.head)}</p>
               ${tags([person.college, person.city, person.website].filter(Boolean))}
@@ -396,7 +396,7 @@ function renderProfile() {
                 <div class="d-flex flex-wrap gap-3 small text-secondary mt-3">
                   ${person.email ? `<span>${esc(person.email)}</span>` : ''}
                   ${person.phone ? `<span>${esc(person.phone)}</span>` : ''}
-                  ${person.website ? `<a href="${esc(normalizeUrl(person.website))}" target="_blank" rel="noopener noreferrer" class="text-info">${esc(person.website)} ↗</a>` : ''}
+                  ${person.website ? `<a href="${esc(normalizeUrl(person.website))}" target="_blank" rel="noopener noreferrer" style="color:#d65c5c">${esc(person.website)} ↗</a>` : ''}
                 </div>` : ''}
 
               <div class="d-flex align-items-center gap-3 mt-4">
@@ -567,7 +567,7 @@ function renderProfile() {
                     <div class="info-card p-4 h-100 position-relative">
                       ${editable ? `<button type="button" class="btn btn-sm text-secondary position-absolute top-0 end-0 m-3" data-del-exp="${i}">&times;</button>` : ''}
                       <h3 class="fs-4 mb-1">${esc(x[1])}</h3>
-                      <div class="fw-medium mb-1" style="color:var(--blue)">${esc(x[0])}</div>
+                      <div class="fw-medium mb-1" style="color:#d99e6c">${esc(x[0])}</div>
                       ${x[2] ? `<small class="d-block text-secondary mb-2">${esc(x[2])}</small>` : ''}
                       ${x[3] ? `<p class="small text-secondary mb-0">${esc(x[3])}</p>` : ''}
                     </div>
@@ -596,7 +596,7 @@ function renderProfile() {
                     <div class="info-card p-4 h-100 position-relative">
                       ${editable ? `<button type="button" class="btn btn-sm text-secondary position-absolute top-0 end-0 m-3" data-del-edu="${i}">&times;</button>` : ''}
                       <h3 class="fs-4 mb-1">${esc(e[0])}</h3>
-                      <div class="fw-medium mb-1" style="color:var(--blue)">${esc(e[1])}</div>
+                      <div class="fw-medium mb-1" style="color:#d99e6c">${esc(e[1])}</div>
                       <small class="text-secondary">${[e[2], e[3]].filter(Boolean).map(esc).join(' • ')}</small>
                     </div>
                   </div>`).join('')}
@@ -643,7 +643,7 @@ function renderProfile() {
                     ${langList.length ? langList.map((l, i) => `
                       <span class="tag d-inline-flex align-items-center gap-2 py-2 px-3">
                         <strong style="color:var(--tx)">${esc(l[0])}</strong>
-                        <span>${'★'.repeat(LANG_STARS[l[1]] || 4)}${'☆'.repeat(5 - (LANG_STARS[l[1]] || 4))} (${esc(l[1])})</span>
+                        <span style="color:#d99e6c">${'★'.repeat(LANG_STARS[l[1]] || 4)}${'☆'.repeat(5 - (LANG_STARS[l[1]] || 4))} <span class="text-secondary">(${esc(l[1])})</span></span>
                         ${editable ? `<button type="button" class="btn btn-sm p-0 text-secondary" data-del-lang="${i}">&times;</button>` : ''}
                       </span>`).join('') : '<p class="text-secondary mb-0">No languages listed yet.</p>'}
                   </div>

@@ -88,7 +88,7 @@ function draw() {
             <div class="d-flex justify-content-between align-items-start mb-3">
               <div class="mono">${ini(p.name)}</div>
               <div class="text-end">
-                ${p.isYou ? '<span class="badge rounded-pill bg-primary">You</span>' : ''}
+                ${p.isYou ? '<span class="badge rounded-pill badge-accent">You</span>' : ''}
                 ${m ? `<span class="match fw-semibold d-block">${m}% match</span>` : ''}
               </div>
             </div>
@@ -100,7 +100,7 @@ function draw() {
               <button type="button" class="btn pill sm" data-resume="${p.id}">View Resume</button>
               <a href="profile.html?id=${p.id}" class="btn pill ghost sm">Portfolio</a>
               ${!p.isYou ? `
-                <button type="button" class="btn btn-sm rounded-pill px-3 ms-auto ${saved ? 'btn-primary' : 'btn-outline-secondary'}" data-shortlist="${p.id}">
+                <button type="button" class="btn btn-sm rounded-pill px-3 ms-auto ${saved ? 'badge-accent' : 'btn-outline-secondary'}" data-shortlist="${p.id}">
                   ${saved ? 'Shortlisted ✓' : 'Shortlist'}
                 </button>` : ''}
             </div>

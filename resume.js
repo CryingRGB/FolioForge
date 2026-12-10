@@ -21,12 +21,12 @@ async function renderResumeCanvas(person) {
   }
   const photoImg = await loadResumeImage(person.photo);
 
-  const NAVY = '#081d42';
-  const CYAN = '#1da1dc';
-  const INK = '#1d222b';
-  const MUTED = '#646d7a';
-  const LINE = '#cfd6e0';
-  const BAR_OFF = '#dce2ea';
+  const PRIMARY = '#231f20';
+  const ACCENT = '#b83b3b';
+  const INK = '#1c191a';
+  const MUTED = '#635b5d';
+  const LINE = '#ddd5d7';
+  const BAR_OFF = '#ebe5e6';
   const FONT = 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
   const skills = (person.skills || []).map(normalizeSkill);
@@ -46,12 +46,12 @@ async function renderResumeCanvas(person) {
     : '';
 
   const contacts = [
-    person.phone ? { type: 'phone', bg: NAVY, text: person.phone } : null,
-    (person.website || person.email) ? { type: 'mail', bg: CYAN, text: person.website || person.email } : null,
-    ageText ? { type: 'age', bg: NAVY, text: ageText } : null,
-    person.city ? { type: 'city', bg: CYAN, text: person.city } : null,
-    person.country ? { type: 'country', bg: NAVY, text: person.country } : null,
-    (person.website && person.email) ? { type: 'at', bg: CYAN, text: person.email } : null
+    person.phone ? { type: 'phone', bg: PRIMARY, text: person.phone } : null,
+    (person.website || person.email) ? { type: 'mail', bg: ACCENT, text: person.website || person.email } : null,
+    ageText ? { type: 'age', bg: PRIMARY, text: ageText } : null,
+    person.city ? { type: 'city', bg: ACCENT, text: person.city } : null,
+    person.country ? { type: 'country', bg: PRIMARY, text: person.country } : null,
+    (person.website && person.email) ? { type: 'at', bg: ACCENT, text: person.email } : null
   ].filter(Boolean);
 
   const W = 1240;
@@ -308,7 +308,7 @@ async function renderResumeCanvas(person) {
     canvas.height = targetH;
     const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#fcfafa';
     ctx.fillRect(0, 0, W, targetH);
 
     // Top diagonal header geometry
@@ -318,7 +318,7 @@ async function renderResumeCanvas(person) {
     ctx.lineTo(656, 0);
     ctx.lineTo(0, 274);
     ctx.closePath();
-    ctx.fillStyle = CYAN;
+    ctx.fillStyle = ACCENT;
     ctx.fill();
 
     ctx.beginPath();
@@ -326,7 +326,7 @@ async function renderResumeCanvas(person) {
     ctx.lineTo(592, 0);
     ctx.lineTo(0, 238);
     ctx.closePath();
-    ctx.fillStyle = NAVY;
+    ctx.fillStyle = PRIMARY;
     ctx.fill();
 
     ctx.beginPath();
@@ -335,7 +335,7 @@ async function renderResumeCanvas(person) {
     ctx.lineTo(W, 246);
     ctx.lineTo(512, 150);
     ctx.closePath();
-    ctx.fillStyle = CYAN;
+    ctx.fillStyle = ACCENT;
     ctx.fill();
 
     ctx.beginPath();
@@ -345,10 +345,10 @@ async function renderResumeCanvas(person) {
     ctx.lineTo(506, 152);
     ctx.lineTo(352, 170);
     ctx.closePath();
-    ctx.fillStyle = NAVY;
+    ctx.fillStyle = PRIMARY;
     ctx.fill();
 
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#f4f0ec';
     ctx.font = `700 28px ${FONT}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
@@ -362,7 +362,7 @@ async function renderResumeCanvas(person) {
     }
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#f4f0ec';
     ctx.fillText(person.name, 845, person.head ? 94 : 110);
 
     if (person.head) {
@@ -372,7 +372,7 @@ async function renderResumeCanvas(person) {
         headSize -= 1;
         ctx.font = `500 ${headSize}px ${FONT}`;
       }
-      ctx.fillStyle = '#bfe8fb';
+      ctx.fillStyle = '#f2c4c4';
       ctx.fillText(person.head, 845, 144);
     }
 
@@ -382,12 +382,12 @@ async function renderResumeCanvas(person) {
     const innerR = 112;
 
     ctx.save();
-    ctx.shadowColor = 'rgba(8, 29, 66, 0.22)';
+    ctx.shadowColor = 'rgba(35, 31, 32, 0.25)';
     ctx.shadowBlur = 22;
     ctx.shadowOffsetY = 8;
     ctx.beginPath();
     ctx.arc(pcx, pcy, outerR, 0, Math.PI * 2);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#fcfafa';
     ctx.fill();
     ctx.restore();
 
@@ -398,9 +398,9 @@ async function renderResumeCanvas(person) {
     if (photoImg) {
       ctx.drawImage(photoImg, pcx - innerR, pcy - innerR, innerR * 2, innerR * 2);
     } else {
-      ctx.fillStyle = NAVY;
+      ctx.fillStyle = PRIMARY;
       ctx.fillRect(pcx - innerR, pcy - innerR, innerR * 2, innerR * 2);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f0ec';
       ctx.font = `800 72px ${FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -443,7 +443,7 @@ async function renderResumeCanvas(person) {
     }
 
     let curY = Math.max(396, contactBottomY + 24);
-    drawPillBanner(ctx, 64, curY, 'Profile', CYAN, 'profile');
+    drawPillBanner(ctx, 64, curY, 'Profile', ACCENT, 'profile');
     curY += 62;
 
     ctx.font = `400 17.5px ${FONT}`;
@@ -465,7 +465,7 @@ async function renderResumeCanvas(person) {
     let rightY = curY;
 
     if (eduList.length) {
-      drawPillBanner(ctx, leftX, leftY, 'Education', NAVY, 'edu');
+      drawPillBanner(ctx, leftX, leftY, 'Education', PRIMARY, 'edu');
       leftY += 68;
 
       const railX = leftX + 26;
@@ -477,7 +477,7 @@ async function renderResumeCanvas(person) {
 
         if (e[2]) {
           ctx.font = `600 17px ${FONT}`;
-          ctx.fillStyle = '#7a828e';
+          ctx.fillStyle = '#7a7275';
           ctx.textAlign = 'left';
           ctx.textBaseline = 'top';
           ctx.fillText(e[2], railX + 24, leftY);
@@ -517,7 +517,7 @@ async function renderResumeCanvas(person) {
       dotPositions.forEach(dy => {
         ctx.beginPath();
         ctx.arc(railX, dy, 6.5, 0, Math.PI * 2);
-        ctx.fillStyle = '#8e98a8';
+        ctx.fillStyle = ACCENT;
         ctx.fill();
       });
 
@@ -525,7 +525,7 @@ async function renderResumeCanvas(person) {
     }
 
     if (skills.length) {
-      drawPillBanner(ctx, leftX, leftY, 'Skills', NAVY, 'skills');
+      drawPillBanner(ctx, leftX, leftY, 'Skills', PRIMARY, 'skills');
       leftY += 68;
 
       const skX = leftX + 44;
@@ -540,7 +540,7 @@ async function renderResumeCanvas(person) {
         ctx.fillText(s[0], skX, leftY);
 
         ctx.font = `500 14.5px ${FONT}`;
-        ctx.fillStyle = '#7a828e';
+        ctx.fillStyle = '#7a7275';
         ctx.textAlign = 'right';
         ctx.fillText(levelName, skX + 266, leftY + 2);
 
@@ -548,7 +548,7 @@ async function renderResumeCanvas(person) {
 
         for (let b = 0; b < 5; b++) {
           roundRectPath(ctx, skX + b * 55, leftY, 46, 9, 4.5);
-          ctx.fillStyle = b < filledBars ? NAVY : BAR_OFF;
+          ctx.fillStyle = b < filledBars ? PRIMARY : BAR_OFF;
           ctx.fill();
         }
         leftY += 30;
@@ -556,14 +556,14 @@ async function renderResumeCanvas(person) {
     }
 
     if (expList.length) {
-      drawPillBanner(ctx, rightX, rightY, 'Work Experience', CYAN, 'work');
+      drawPillBanner(ctx, rightX, rightY, 'Work Experience', ACCENT, 'work');
       rightY += 68;
 
       expList.forEach(x => {
         const titleX = rightX + 26;
         ctx.beginPath();
         ctx.arc(titleX, rightY + 10, 4, 0, Math.PI * 2);
-        ctx.fillStyle = NAVY;
+        ctx.fillStyle = PRIMARY;
         ctx.fill();
 
         const heading = x[0] && x[1] && x[0] !== x[1] ? `${x[1]} — ${x[0]}` : (x[1] || x[0]);
@@ -602,21 +602,21 @@ async function renderResumeCanvas(person) {
     }
 
     if (projList.length) {
-      drawPillBanner(ctx, rightX, rightY, 'Projects', NAVY, 'projects');
+      drawPillBanner(ctx, rightX, rightY, 'Projects', PRIMARY, 'projects');
       rightY += 68;
 
       projList.forEach(j => {
         const titleX = rightX + 26;
         ctx.beginPath();
         ctx.arc(titleX, rightY + 10, 4, 0, Math.PI * 2);
-        ctx.fillStyle = CYAN;
+        ctx.fillStyle = ACCENT;
         ctx.fill();
 
         const cleanLink = j[2] ? j[2].replace(/^https?:\/\//i, '') : '';
         let linkW = 0;
         if (cleanLink) {
           ctx.font = `600 14.5px ${FONT}`;
-          ctx.fillStyle = CYAN;
+          ctx.fillStyle = ACCENT;
           ctx.textAlign = 'right';
           ctx.textBaseline = 'top';
           let shownLink = cleanLink;
@@ -654,7 +654,7 @@ async function renderResumeCanvas(person) {
     }
 
     if (courseList.length) {
-      drawPillBanner(ctx, rightX, rightY, 'Courses', CYAN, 'courses');
+      drawPillBanner(ctx, rightX, rightY, 'Courses', ACCENT, 'courses');
       rightY += 86;
 
       const shownCourses = courseList.slice(0, 4);
@@ -670,11 +670,11 @@ async function renderResumeCanvas(person) {
         ctx.fillStyle = '#ffffff';
         ctx.fill();
         ctx.lineWidth = 2.2;
-        ctx.strokeStyle = NAVY;
+        ctx.strokeStyle = PRIMARY;
         ctx.stroke();
 
         const topY = bcy - badgeR;
-        const medColor = idx % 2 === 0 ? NAVY : CYAN;
+        const medColor = idx % 2 === 0 ? PRIMARY : ACCENT;
         ctx.beginPath();
         ctx.arc(bcx, topY, 22, 0, Math.PI * 2);
         ctx.fillStyle = medColor;
@@ -698,7 +698,7 @@ async function renderResumeCanvas(person) {
 
         if (c[1]) {
           ctx.font = `500 13px ${FONT}`;
-          ctx.fillStyle = '#7a828e';
+          ctx.fillStyle = '#7a7275';
           ctx.fillText(c[1], bcx, ty + 2);
         }
       });
@@ -707,7 +707,7 @@ async function renderResumeCanvas(person) {
     }
 
     if (langList.length) {
-      const pillInfo = drawPillBanner(ctx, rightX, rightY, 'Languages', NAVY, 'lang');
+      const pillInfo = drawPillBanner(ctx, rightX, rightY, 'Languages', PRIMARY, 'lang');
       const listStartX = rightX + pillInfo.width + 26;
       let langY = rightY + 6;
 
@@ -722,7 +722,7 @@ async function renderResumeCanvas(person) {
 
         const starStartX = listStartX + ctx.measureText(label).width + 14;
         for (let s = 0; s < 5; s++) {
-          drawStar(ctx, starStartX + s * 24, langY + 11, 9.5, s < stars ? NAVY : LINE);
+          drawStar(ctx, starStartX + s * 24, langY + 11, 9.5, s < stars ? ACCENT : LINE);
         }
         langY += 32;
       });
@@ -733,7 +733,7 @@ async function renderResumeCanvas(person) {
     const contentEnd = Math.max(leftY, rightY) + 46;
     const finalH = Math.max(MIN_H, contentEnd);
 
-    ctx.fillStyle = NAVY;
+    ctx.fillStyle = PRIMARY;
     ctx.fillRect(0, finalH - 16, W, 16);
 
     return finalH;

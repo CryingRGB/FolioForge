@@ -7,8 +7,6 @@ const postCtaWrap = document.getElementById('post-cta-wrap');
 
 let filter = 'All';
 
-const canPost = state.user && ['Recruiter', 'Faculty', 'Organization'].includes(state.user.role);
-
 if (state.user) {
   if (state.user.role === 'Student') {
     lead.textContent = 'Match scores compare each listing with your skills. Click any listing or “Official Site ↗” to open its real portal.';
@@ -83,7 +81,7 @@ function draw() {
           <div class="col">
             <h3 class="fs-4 mb-1">
               <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="op-title-link">
-                ${esc(o.title)} <span class="fs-6" style="color:var(--blue)">↗</span>
+                ${esc(o.title)} <span class="fs-6" style="color:#d65c5c">↗</span>
               </a>
             </h3>
             <small>${esc(o.type)} • ${esc(o.org)} • Closes ${esc(o.deadline)} • <a href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-decoration-underline">${esc(domain)}</a></small>
