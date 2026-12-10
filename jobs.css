@@ -1,0 +1,20 @@
+.op-row {
+  border-top: 1px solid var(--line);
+}
+
+.op-row small {
+  color: var(--mut);
+}
+
+.op-title-link {
+  transition: color 0.2s ease;
+}
+
+.op-title-link:hover {
+  color: var(--blue);
+}
+
+.op-match {
+  color: var(--blue);
+  font-size: 18px;
+}

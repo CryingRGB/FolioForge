@@ -1,0 +1,32 @@
+.pc {
+  background: var(--bg2);
+  border-radius: 26px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 295px;
+  cursor: pointer;
+}
+
+.pc:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.pc small,
+.pc p {
+  color: var(--mut);
+}
+
+.pc .match {
+  color: var(--blue);
+  font-size: 13px;
+}
+
+.pc-actions {
+  border-top: 1px solid var(--line);
+}
+
+.empty-box {
+  background: var(--bg2);
+  color: var(--mut);
+  border-radius: 26px;
+}

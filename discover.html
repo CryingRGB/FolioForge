@@ -1,134 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Discover People - FolioForge</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <title>Discover Students — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="discover.css">
 </head>
 <body>
-
-  <header>
-    <h1>FolioForge</h1>
-    <nav aria-label="Flow preview navigation">
-      <ul>
-        <li><a href="index.html">1. Login</a></li>
-        <li><a href="choose-role.html">2. Choose Role</a></li>
-        <li><a href="onboarding-student.html">3. Student Setup</a></li>
-        <li><a href="onboarding-faculty.html">4. Faculty Setup</a></li>
-        <li><a href="onboarding-recruiter.html">5. Recruiter Setup</a></li>
-        <li><a href="profile.html">6. Profile Page</a></li>
-        <li><a href="discover.html" class="active">7. Discover People</a></li>
-      </ul>
-    </nav>
+  <header class="site-header sticky-top">
+    <div class="container d-flex align-items-center gap-2">
+      <a class="fw-semibold fs-6 text-white me-auto" href="index.html">Folio Forge</a>
+      <nav id="nav" class="nav align-items-center gap-1"></nav>
+      <button id="bell" type="button" class="btn p-0 border-0 rounded-circle position-relative d-grid place-items-center" aria-label="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/>
+          <path d="M10 20a2 2 0 0 0 4 0"/>
+        </svg>
+        <b id="badge" class="position-absolute bg-danger text-white rounded-pill">0</b>
+      </button>
+      <a class="btn pill sm" id="cta" href="signup.html">Sign up</a>
+    </div>
+    <div id="panel" class="position-fixed rounded-4 p-2 shadow-lg"></div>
   </header>
 
-  <main>
-    <section id="discover">
-      <nav aria-label="Discover navigation">
-        <form action="discover.html" method="get">
-          <input type="search" value="React developers · CSE · IIIT Lucknow" aria-label="Discover search">
-          <button type="submit">Search</button>
-        </form>
-        <ul>
-          <li><a href="profile.html">Home</a></li>
-          <li><a href="discover.html">Network</a></li>
-          <li><a href="discover.html"><strong>Discover</strong></a></li>
-          <li><a href="profile.html#featured-projects">Projects</a></li>
-          <li><a href="#">Messages</a></li>
-        </ul>
-      </nav>
+  <main class="page-wrap">
+    <div class="container">
+      <h1>Discover <span class="gt">student talent.</span></h1>
+      <p class="lead-mut mt-2" id="discover-lead">Explore student portfolios, inspect their infographic resumes, or download PDFs directly.</p>
 
-      <aside>
-        <h3>Filters</h3>
-        <form action="discover.html" method="get">
-          <fieldset>
-            <legend>I AM LOOKING FOR</legend>
-            <input type="radio" id="filter-all" name="roleFilter" value="all" checked><label for="filter-all">All</label>
-            <input type="radio" id="filter-students" name="roleFilter" value="students"><label for="filter-students">Students</label>
-            <input type="radio" id="filter-faculty" name="roleFilter" value="faculty"><label for="filter-faculty">Faculty</label>
-          </fieldset>
-          <br>
-          <fieldset>
-            <legend>BRANCH</legend>
-            <div><input type="checkbox" id="br-cse" checked><label for="br-cse">CSE &amp; AI</label></div>
-            <div><input type="checkbox" id="br-it"><label for="br-it">Information Technology</label></div>
-            <div><input type="checkbox" id="br-ece"><label for="br-ece">Electronics</label></div>
-            <div><input type="checkbox" id="br-mech"><label for="br-mech">Mechanical</label></div>
-          </fieldset>
-          <br>
-          <div>
-            <label for="filter-college">COLLEGE</label><br>
-            <select id="filter-college" name="college">
-              <option value="IIIT Lucknow" selected>IIIT Lucknow Institute</option>
-              <option value="all">All Colleges</option>
-            </select>
-          </div>
-          <br>
-          <fieldset>
-            <legend>TECH STACK</legend>
-            <input type="checkbox" id="tech-react" checked><label for="tech-react">React</label>
-            <input type="checkbox" id="tech-java"><label for="tech-java">Java</label>
-            <input type="checkbox" id="tech-python"><label for="tech-python">Python</label>
-          </fieldset>
-        </form>
-      </aside>
-
-      <div>
-        <header>
-          <h2>128 results · React · CSE &amp; AI · IIIT Lucknow Institute</h2>
-          <label for="sort-results">Sort:</label>
-          <select id="sort-results" name="sort">
-            <option value="strength" selected>Profile strength</option>
-            <option value="recent">Recently active</option>
-          </select>
-        </header>
-
-        <div>
-          <article>
-            <h3><a href="profile.html">Chetan Sharma</a></h3>
-            <p>B.Tech CSE &amp; AI · 1st Year<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>Student</strong> | Skills: React, Java</p>
-          </article>
-
-          <article>
-            <h3><a href="profile.html">Dr. Meera Kulkarni</a></h3>
-            <p>Associate Professor · CSE<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>★ Verified</strong> | Skills: Web Dev, AI/ML</p>
-          </article>
-
-          <article>
-            <h3><a href="profile.html">Ananya Patta</a></h3>
-            <p>B.Tech CSE · 2nd Year<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>Student</strong> | Skills: React, UI/UX</p>
-          </article>
-
-          <article>
-            <h3><a href="profile.html">Arnav Singh</a></h3>
-            <p>B.Tech CSE &amp; AI · 1st Year<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>Student</strong> | Skills: Java, MySQL</p>
-          </article>
-
-          <article>
-            <h3><a href="profile.html">Prof. R. Sharma</a></h3>
-            <p>Professor · Information Tech.<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>★ Verified</strong> | Skills: DBMS, Python</p>
-          </article>
-
-          <article>
-            <h3><a href="profile.html">Vidhi Jain</a></h3>
-            <p>B.Tech CSE · 3rd Year<br>IIIT Lucknow Institute</p>
-            <p>Badge: <strong>Student</strong> | Skills: React, Node</p>
-          </article>
-        </div>
-
-        <footer>
-          <p>Showing 6 of 128 · <a href="#">Save this search to get alerts for new profiles</a></p>
-          <button type="button">Load more</button>
-        </footer>
+      <div class="d-flex flex-wrap gap-2 my-4">
+        <input class="form-control rounded-pill px-4 py-3 flex-grow-1" type="search" id="q" placeholder="Search “Figma”, “Python”, “IIIT” or student name">
+        <select class="form-select rounded-pill px-4 w-auto" id="sort">
+          <option value="n">Sort: Name</option>
+          <option value="m">Sort: Best match</option>
+        </select>
       </div>
-    </section>
+
+      <div class="tabs d-inline-flex flex-wrap gap-1 rounded-pill p-1 mb-4" id="cat-tabs"></div>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3" id="res"></div>
+    </div>
   </main>
 
+  <div class="modal fade" id="resumeModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0" style="background:#1c1c1e;color:#f5f5f7">
+        <div class="modal-header border-secondary border-opacity-25 px-4">
+          <h5 class="modal-title fw-semibold" id="resumeModalTitle">Student Resume</h5>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <button type="button" class="btn pill sm" id="savePdfNow">Download PDF</button>
+            <button type="button" class="btn pill ghost sm text-white" id="printPdfNow">Print</button>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+        </div>
+        <div class="modal-body p-3 p-md-4 text-center" style="background:#2c2c2e;">
+          <div id="resumeHost" class="mx-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="common.js"></script>
+  <script src="resume.js"></script>
+  <script src="discover.js"></script>
 </body>
 </html>
