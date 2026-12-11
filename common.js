@@ -340,7 +340,7 @@ const PEOPLE = [
       ['JavaScript', 'Intermediate']
     ],
     projects: [
-Use code with caution.
+
 {
 title: 'Orbit Runner',
 desc: 'Browser-based orbital mechanics game with custom 60fps rigid-body physics.',
